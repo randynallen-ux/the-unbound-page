@@ -77,6 +77,7 @@
     <h1>THE&nbsp;UNBOUND&nbsp;PAGE</h1>
     <p class="sub">an audio tale of the book that writes you back</p>
     <p id="titlehint">Press any key &mdash; or tap &mdash; to begin</p>
+    <button id="newbtn" class="mgbtn" hidden>Begin a new story</button>
   </div>
   <div id="storybox" hidden>
     <div id="who" aria-hidden="true"></div>
@@ -3665,6 +3666,7 @@ function titleMenu(){
   $('titlehint').textContent = save && save.node!=='epilogue'
     ? 'Enter: continue · N: new story · H: help · Esc: settings'
     : 'Enter: open the book · H: help · Esc: settings';
+  $('newbtn').hidden = !(save && save.node!=='epilogue');   // touch path to a fresh start
   speakLines([N("The Unbound Page. An audio tale of the book that writes you back."), N(msg)], null);
 }
 function newGame(){
@@ -4046,6 +4048,7 @@ function draw(now){
 requestAnimationFrame(draw);
 
 /* ============================== BOOT ============================== */
+$('newbtn').addEventListener('click', ()=>{ clearSave(); $('newbtn').hidden=true; newGame(); });
 liveSay("The Unbound Page, an audio game. Press any key to begin.");
 </script>
 </body>
